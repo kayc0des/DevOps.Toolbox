@@ -1,0 +1,47 @@
+# Spins up an AlmaLinux 9 VM (RHEL-compatible) using VMware Desktop.
+# Installs Apache httpd and deploys a static website from a zip template.
+# Note: Update the box name if your system architecture requires a different image.
+
+Vagrant.configure("2") do |config|
+    # AlmaLinux 9 is a RHEL-compatible alternative to CentOS — works on ARM64 with VMware
+    config.vm.box = "almalinux/9"
+
+    # Port forwarding — access the site at http://localhost:8080
+    config.vm.network "forwarded_port", guest: 80, host: 8080, auto_correct: true
+
+    # Private network with DHCP — lets the VM talk to the host without a fixed IP
+    config.vm.network "private_network", type: "dhcp"
+
+    # Public (bridged) network — exposes the VM on your LAN so other devices can reach it
+    config.vm.network "public_network"
+
+    # VMware-specific resource allocation
+    config.vm.provider "vmware_desktop" do |v|
+        v.vmx["memsize"] = "2048"   # 2 GB RAM
+        v.vmx["numvcpus"] = "2"     # 2 vCPUs
+    end
+
+    config.vm.provision "shell", inline: <<-SHELL
+        # Update all installed packages to their latest versions
+        sudo yum update -y
+        sudo yum install -y httpd wget zip unzip
+
+        # Download the website template zip and extract it into the Apache web root
+        sudo wget -P /tmp/ https://www.tooplate.com/zip-templates/2170_aperture.zip
+        sudo unzip /tmp/2170_aperture.zip -d /tmp/
+        sudo cp -r /tmp/2170_aperture/* /var/www/html/
+
+        # Disable firewalld if it is active — allows HTTP traffic without manual rule setup
+        if [ -e "/etc/systemd/system/multi-user.target.wants/firewalld.service" ]; then
+            sudo systemctl stop firewalld
+            sudo systemctl disable firewalld
+        fi
+
+        # Start Apache and enable it to run automatically on every boot
+        sudo systemctl start httpd
+        sudo systemctl enable httpd
+
+        # Cleanup temp files in /tmp/ directory
+        sudo rm -rf /tmp/2170_aperture*
+    SHELL
+end
