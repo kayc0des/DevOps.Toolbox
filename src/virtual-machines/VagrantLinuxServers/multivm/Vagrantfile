@@ -1,0 +1,64 @@
+# Multi-VM Vagrant setup demonstrating a simple 3-tier architecture:
+#   apiserver  — FastAPI backend behind Nginx reverse proxy
+#   webapp     — React frontend served by Nginx
+#   dbserver   — PostgreSQL database
+#
+# Each VM has its own provisioning script under provision/
+# Start all:        vagrant up
+# Start one:        vagrant up apiserver
+# SSH into one:     vagrant ssh apiserver
+
+Vagrant.configure("2") do |config|
+
+    # --- API Server: FastAPI + Nginx reverse proxy ---
+    config.vm.define "apiserver" do |api|
+        api.vm.box = "bento/ubuntu-22.04"
+        api.vm.hostname = "apiserver"
+
+        api.vm.network "forwarded_port", guest: 80, host: 8080, auto_correct: true
+        api.vm.network "private_network", ip: "192.168.56.10"
+        api.vm.network "public_network"
+
+        api.vm.provider "vmware_desktop" do |v|
+            v.vmx["memsize"] = "1024"   # 1 GB RAM
+            v.vmx["numvcpus"] = "1"
+        end
+
+        api.vm.provision "shell", path: "provision/apiserver.sh"
+    end
+
+    # --- Web App: React frontend served by Nginx ---
+    config.vm.define "webapp" do |web|
+        web.vm.box = "bento/ubuntu-22.04"
+        web.vm.hostname = "webapp"
+
+        web.vm.network "forwarded_port", guest: 80, host: 8081, auto_correct: true
+        web.vm.network "private_network", ip: "192.168.56.11"
+        web.vm.network "public_network"
+
+        web.vm.provider "vmware_desktop" do |v|
+            v.vmx["memsize"] = "2048"   # 2 GB RAM — React build needs more headroom
+            v.vmx["numvcpus"] = "2"
+        end
+
+        web.vm.provision "shell", path: "provision/webapp.sh"
+    end
+
+    # --- DB Server: PostgreSQL ---
+    config.vm.define "dbserver" do |db|
+        db.vm.box = "bento/ubuntu-22.04"
+        db.vm.hostname = "dbserver"
+
+        db.vm.network "forwarded_port", guest: 5432, host: 5432, auto_correct: true
+        db.vm.network "private_network", ip: "192.168.56.12"
+        db.vm.network "public_network"
+
+        db.vm.provider "vmware_desktop" do |v|
+            v.vmx["memsize"] = "1024"   # 1 GB RAM
+            v.vmx["numvcpus"] = "1"
+        end
+
+        db.vm.provision "shell", path: "provision/dbserver.sh"
+    end
+
+end
