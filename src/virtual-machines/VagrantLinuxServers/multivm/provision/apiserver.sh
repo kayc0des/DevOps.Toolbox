@@ -12,7 +12,9 @@ mkdir -p /opt/apiserver
 cd /opt/apiserver
 python3 -m venv venv
 source venv/bin/activate
-pip install fastapi uvicorn
+# --only-binary :all: prevents pip from building packages from source,
+# which would otherwise execute setup scripts during installation
+pip install --only-binary :all: fastapi uvicorn
 
 # Create a minimal FastAPI app
 tee /opt/apiserver/main.py > /dev/null << 'PYEOF'
