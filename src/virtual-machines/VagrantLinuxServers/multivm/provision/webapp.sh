@@ -8,7 +8,8 @@ sudo apt-get upgrade -y
 sudo apt-get install -y nginx curl
 
 # Install Node.js 20 via NodeSource
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+# --proto and --tlsv1.2 enforce HTTPS and a minimum TLS version to prevent redirects to insecure endpoints
+curl --proto '=https' --tlsv1.2 -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
 # Scaffold and build a Vite + React app
@@ -16,7 +17,8 @@ mkdir -p /opt/webapp
 cd /opt/webapp
 npm create vite@latest app -- --template react
 cd app
-npm install
+# --ignore-scripts prevents lifecycle scripts (preinstall, postinstall, etc.) from running during install
+npm install --ignore-scripts
 npm run build
 
 # Deploy the built static files to the Nginx web root
