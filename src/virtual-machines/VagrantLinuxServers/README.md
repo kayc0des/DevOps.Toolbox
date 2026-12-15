@@ -26,6 +26,23 @@ Spins up an AlmaLinux 9 VM (RHEL-compatible) using VMware Desktop and automatica
 
 ---
 
+## ubuntu-wordpress-setup
+
+Spins up an Ubuntu 22.04 LTS VM using VMware Desktop and automatically installs a full WordPress stack (Apache, MySQL, PHP) with the site configured and ready to use on first boot.
+
+> Based on the official Ubuntu guide: [Install and Configure WordPress](https://ubuntu.com/tutorials/install-and-configure-wordpress#1-overview)
+
+**What it provisions:**
+- Ubuntu 22.04 LTS (Jammy) base image
+- 2 vCPUs, 2 GB RAM
+- Apache (`apache2`) with `mod_rewrite` enabled
+- MySQL database with a dedicated WordPress user
+- PHP and all WordPress-required extensions
+- WordPress downloaded, extracted, and configured via `wp-config.php`
+- Port forwarding: host `8080` → guest `80`
+
+---
+
 ## Prerequisites
 
 - [Vagrant](https://www.vagrantup.com/downloads)
@@ -38,41 +55,47 @@ Spins up an AlmaLinux 9 VM (RHEL-compatible) using VMware Desktop and automatica
 **Clone the repo:**
 ```bash
 git clone <repo-url>
-cd DevOps.Toolbox/src/virtual-machines/VagrantLinuxServers/centos-web-setup
 ```
 
-**Start the VM:**
+### centos-web-setup
+
 ```bash
+cd DevOps.Toolbox/src/virtual-machines/VagrantLinuxServers/centos-web-setup
 vagrant up
 ```
-Vagrant will download the box (first run only), boot the VM, and run the provisioning script automatically.
 
-**Test the site:**
-
-Open your browser and go to:
+Vagrant will download the box (first run only), boot the VM, and run the provisioning script automatically. Then open your browser at:
 ```
 http://localhost:8080
 ```
-You should see the deployed website served by Apache inside the VM.
 
-**SSH into the VM (optional):**
+### ubuntu-wordpress-setup
+
 ```bash
-vagrant ssh
+cd DevOps.Toolbox/src/virtual-machines/VagrantLinuxServers/ubuntu-wordpress-setup
+vagrant up
 ```
 
-**Stop the VM:**
-```bash
-vagrant halt
+Once provisioning completes, open your browser at:
 ```
+http://localhost:8080
+```
+You'll be taken to the WordPress setup wizard to finish configuring your site (site title, admin user, etc.).
 
-**Destroy the VM and clean up:**
+---
+
+**Common commands (apply to both environments):**
+
 ```bash
-vagrant destroy
+vagrant ssh       # SSH into the running VM
+vagrant halt      # Shut down the VM
+vagrant destroy   # Tear down the VM and free disk space
 ```
 
 ---
 
 ## Result
 
+### centos-web-setup
 ![Site loaded in browser](centos-web-setup/assets/snapshot.png)
 ![Site loaded in browser](centos-web-setup/assets/snapshot2.png)
