@@ -1,0 +1,109 @@
+{
+  "project": {
+    "name": "Weekend_Vlog",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "frame_rate": 24,
+    "active_page": "Edit"
+  },
+  "media_pool": {
+    "folders": [
+      {
+        "name": "Footage",
+        "clips": [
+          {
+            "id": "clip_001",
+            "filename": "opening_shot.mp4",
+            "duration_seconds": 12.5,
+            "type": "video"
+          },
+          {
+            "id": "clip_002",
+            "filename": "street_walk.mp4",
+            "duration_seconds": 18.0,
+            "type": "video"
+          }
+        ]
+      },
+      {
+        "name": "Audio",
+        "clips": [
+          {
+            "id": "audio_001",
+            "filename": "background_music.wav",
+            "duration_seconds": 95.0,
+            "type": "audio"
+          }
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "name": "Main_Edit",
+    "tracks": [
+      {
+        "track_id": "V1",
+        "track_type": "video",
+        "clips": [
+          {
+            "source_id": "clip_001",
+            "start_time": 0.0,
+            "end_time": 8.0,
+            "timeline_position": 0.0
+          },
+          {
+            "source_id": "clip_002",
+            "start_time": 2.0,
+            "end_time": 14.0,
+            "timeline_position": 8.0
+          }
+        ]
+      },
+      {
+        "track_id": "A1",
+        "track_type": "audio",
+        "clips": [
+          {
+            "source_id": "audio_001",
+            "start_time": 0.0,
+            "end_time": 20.0,
+            "timeline_position": 0.0,
+            "volume": 0.75
+          }
+        ]
+      }
+    ]
+  },
+  "selected_clip_inspector": {
+    "clip_id": "clip_002",
+    "transform": {
+      "zoom": 1.15,
+      "position_x": 0,
+      "position_y": -35,
+      "rotation": 0
+    },
+    "audio": {
+      "volume": 1.0,
+      "mute": false
+    }
+  },
+  "editing_notes": {
+    "playhead_time": 8.0,
+    "viewer": "Timeline Viewer",
+    "next_actions": [
+      "Preview the edit with the spacebar",
+      "Split the selected clip at the playhead",
+      "Remove the unwanted section",
+      "Adjust zoom and position in the Inspector"
+    ]
+  },
+  "shortcuts": {
+    "play_or_pause": "Spacebar",
+    "blade_at_playhead": "Cmd+B",
+    "undo": "Cmd+Z",
+    "delete_selected": "Backspace",
+    "selection_tool": "A"
+  }
+}
