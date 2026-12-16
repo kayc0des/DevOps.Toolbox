@@ -14,7 +14,7 @@ media_pool:
           filename: opening_shot.mp4
           duration_seconds: 12.5
           type: video
-        - id: clip_002a
+        - id: clip_002
           filename: street_walk.mp4
           duration_seconds: 18.0
           type: video
@@ -25,7 +25,6 @@ media_pool:
           filename: background_music.wav
           duration_seconds: 95.0
           type: audio
-
 
 timeline:
   name: Main_Edit
@@ -64,17 +63,16 @@ selected_clip_inspector:
 
 editing_notes:
   playhead_time: 8.0
-  viewer: Timeline viewer
+  viewer: Timeline Viewer
   next_actions:
-    - Previe the edit with the spacebar
+    - Preview the edit with the spacebar
     - Split the selected clip at the playhead
     - Remove the unwanted section
     - Adjust zoom and position in the selected_clip_inspector
 
 shortcuts:
-  play_or_pause: spacebar
-  blad_at_playhead: Cmd+B
+  play_or_pause: Spacebar
+  blade_at_playhead: Cmd+B
   undo: Cmd+Z
-  delete_seleted: Backspace
+  delete_selected: Backspace
   selection_tool: A
-
